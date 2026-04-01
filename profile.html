@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVCE Profile</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(120deg,#0f172a,#1e293b);
+    overflow:hidden;
+    position:relative;
+}
+
+/* Background subtle animation */
+body::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("svce.png") center center no-repeat;
+    background-size:contain;
+    opacity:0.08;
+    animation:logoMove 15s ease-in-out infinite;
+}
+
+@keyframes logoMove{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+/* Profile Card */
+.profile-card{
+    position:relative;
+    z-index:2;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    padding:40px;
+    border-radius:25px;
+    width:400px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.4);
+    animation:cardRise 1.2s ease forwards;
+}
+
+@keyframes cardRise{
+    from{opacity:0; transform:translateY(60px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.profile-pic-container{
+    position:relative;
+    width:120px;
+    height:120px;
+    margin:0 auto 20px;
+}
+
+.profile-pic-container img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #feca57;
+    transition:0.3s;
+}
+
+.profile-pic-container img:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.upload-btn{
+    position:absolute;
+    bottom:0;
+    right:0;
+    background:#ff6b6b;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.upload-btn:hover{
+    background:#feca57;
+}
+
+h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+p{
+    color:#ddd;
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+/* User Info Section */
+.user-info{
+    margin-top:20px;
+    text-align:left;
+}
+
+.user-info label{
+    color:#bbb;
+    font-size:12px;
+}
+
+.user-info input{
+    width:100%;
+    padding:10px;
+    margin:5px 0 15px 0;
+    border:none;
+    border-radius:10px;
+    background: rgba(255,255,255,0.15);
+    color:white;
+    outline:none;
+}
+
+.user-info input::placeholder{
+    color:#ddd;
+}
+
+.save-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#ff6b6b,#feca57);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.save-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    <div class="profile-pic-container">
+        <img id="profilePic" src="default-avatar.png" alt="Profile Picture">
+        <input type="file" id="uploadPic" class="upload-btn" title="Change Profile Picture">
+    </div>
+
+    <h2 id="usernameDisplay">Username</h2>
+    <p id="emailDisplay">user@example.com</p>
+
+    <div class="user-info">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter full name">
+    </div>
+
+    <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+    <button class="save-btn" style="margin-top:10px; background:#ff4757;" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+// Load username and profile pic
+document.addEventListener("DOMContentLoaded", ()=>{
+    const username = localStorage.getItem("username") || "User";
+    document.getElementById("usernameDisplay").textContent = username;
+    document.getElementById("emailDisplay").textContent = username+"@example.com";
+
+    const savedPic = localStorage.getItem("profilePic");
+    if(savedPic){
+        document.getElementById("profilePic").src = savedPic;
+    }
+
+    const fullName = localStorage.getItem("fullName");
+    if(fullName) document.getElementById("fullName").value = fullName;
+});
+
+// Upload profile picture
+document.getElementById("uploadPic").addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            document.getElementById("profilePic").src = e.target.result;
+            localStorage.setItem("profilePic", e.target.result);
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+// Save profile info
+function saveProfile(){
+    const fullName = document.getElementById("fullName").value;
+    localStorage.setItem("fullName", fullName);
+    alert("Profile saved successfully!");
+}
+
+// Logout
+function logout(){
+    localStorage.removeItem("username");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

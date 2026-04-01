@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVCE Portal</title>
+
+<!-- LINK CSS -->
+<link rel="stylesheet" href="homestyle.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <button onclick="showHome()">Home</button>
+  <button onclick="showNotes()">Notes</button>
+  <button onclick="showQP()">Question Papers</button>
+  <button onclick="showUpload()">Upload</button>
+  <button onclick="showProfile()">Profile</button>
+</div>
+
+<!-- HOME -->
+<div class="main" id="homePage">
+  <h1 id="welcomeText">Hey Welcome 👋</h1>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search notes...">
+    <br>
+    <button>Search</button>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="container" id="yearPage" style="display:none;">
+  <div class="card" id="mainCard">
+    <h2>Select Your Year</h2>
+    <button class="option-btn" onclick="notesYear(1)">1st Year</button>
+    <button class="option-btn" onclick="notesYear(2)">2nd Year</button>
+    <button class="option-btn" onclick="notesYear(3)">3rd Year</button>
+    <button class="option-btn" onclick="notesYear(4)">4th Year</button>
+  </div>
+</div>
+
+<!-- LINK JS -->
+<script src="homescript.js"></script>
+
+</body>
+</html>
